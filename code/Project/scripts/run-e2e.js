@@ -1,0 +1,11 @@
+import { spawn } from 'node:child_process';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const filename = path.join(root, '.cache/testing/db', `e2e-${process.pid}.sqlite`);
+await fs.mkdir(path.dirname(filename), { recursive: true });
+const child = spawn(process.execPath, [path.join(root, 'node_modules/@playwright/test/cli.js'), 'test', ...process.argv.slice(2)], { cwd: root, stdio: 'inherit', env: { ...process.env, E2E_DATABASE: filename } });
+const code = await new Promise((resolve, reject) => { child.on('error', reject); child.on('exit', code => resolve(code ?? 1)); });
+for (const suffix of ['', '-wal', '-shm']) await fs.rm(filename + suffix, { force: true });
+process.exitCode = code;

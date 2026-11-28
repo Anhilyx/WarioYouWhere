@@ -1,0 +1,22 @@
+{
+  "name": "wario-you-where-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --port 8080",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "vue": "^3.5.22",
+    "pinia": "^3.0.3",
+    "leaflet": "^1.9.4",
+    "@geoman-io/leaflet-geoman-free": "^2.18.3",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "vite": "^7.1.12",
+    "@vitejs/plugin-vue": "^6.0.1"
+  }
+}

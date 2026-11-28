@@ -1,0 +1,31 @@
+{
+  "name": "wario-you-where",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently --kill-others -n api,web -c green,blue \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "db:migrate": "npm run db:migrate -w backend",
+    "db:seed": "npm run db:seed -w backend",
+    "db:rollback": "npm run db:rollback -w backend",
+    "test": "npm run test -w backend && npm run test -w frontend",
+    "test:e2e": "node scripts/run-e2e.js",
+    "clean": "node scripts/clean-generated.js",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w backend"
+  },
+  "engines": {
+    "node": ">=22.12 <23"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "@playwright/test": "^1.56.0"
+  },
+  "overrides": {
+    "shell-quote": "^1.12.0"
+  }
+}
